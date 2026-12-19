@@ -17,6 +17,22 @@
 
 Плагин подменяет английские надписи при отрисовке (IMGUI, UI.Text, TextMeshPro), понимает шаблоны с `{0}` и `{*}`, переводит многострочные надписи по строкам и перечитывает словарь без перезапуска игры, если файл изменился. Надписи, которых нет в словаре, он записывает в `PluginData/untranslated.txt`.
 
+## Какие моды переведены
+
+Версия 1.7: около 22 тыс. записей словаря, 2450 строк локализации, 1105 деталей. Объём разный: у одних модов переведено всё, что видно в игре, у других только то, что встретилось при игре на сборке RSS / RO / RP-1.
+
+**Карьера и реализм:** RP-1 (окна, контракты, программы, руководители, наука, журнал изменений), Realism Overhaul, Real Solar System, RSS DateTime, ROEngines, ROCapsules, ROTanks, ROHeatshields, ROLib, ROUtils, RO Loading Images, Real Fuels, Real Antennas, RealChute, TestFlight, Kerbalism (и KerbalismConfig), Principia, Ferram Aerospace Research, Kopernicus, Contract Configurator, Custom Barn Kit, Custom Pre-Launch Checks, KSC Switcher, Kerbal Konstructs, Solver Engines, Advanced Jet Engine (AJE), Community Resource Pack.
+
+**Детали:** стоковые детали (Squad) и ReStock / ReStock+, Procedural Parts, Procedural Fairings, B9 Procedural Wings, B9 Part Switch, Modular Launch Pads, Raidernick's Soyuz (RN_Soyuz), Firespitter, KSPWheel, Retractable Lifting Surface, Hull Camera VDS, CactEye, Tarsier Space Tech, ExoInstruments, RasterPropMonitor (JSI), FreeIva, Conformal Decals, SXT.
+
+**Полёт и инструменты:** MechJeb 2, Kerbal Alarm Clock и Transfer Window Planner (TriggerTech), Trajectories, Lunar Transfer Planner, Atmosphere Autopilot, Skopos, RCS Build Aid, Engine Group Controller, Kerbal Joint Reinforcement, Kerbal Renamer.
+
+**Графика и звук:** Scatterer, Environmental Visual Enhancements, TUFX, Deferred, Waterfall, SmokeScreen, Firefly, Volumetric Ground FX, Distant Object Enhancement, PlanetShine, KerbalFrost, KerbalFX, Cinematic Shaders, TexturesUnlimited, KSP Texture Loader, Texture Replacer.
+
+**Интерфейс и служебное:** Editor Extensions Redux, Janitor's Closet, Hide Empty Filters, VAB Organizer, QuickMods, Toolbar Controller, Click Through Blocker, TweakScale, FShangarExtender, Community Category Kit, KSP Community Fixes, ModuleManager, Harmony, KSPBurst, SpaceTux Library, журналы изменений модов в окне Kerbal Changelog.
+
+Плюс исправление ошибки в родном русском переводе игры (карточка детали: «Отклонение» → «Прочность»).
+
 ## Установка
 
 Нужны [ModuleManager](https://github.com/sarbian/ModuleManager) и [Harmony](https://github.com/KSPModdingLibs/HarmonyKSP).
