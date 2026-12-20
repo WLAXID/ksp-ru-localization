@@ -318,6 +318,17 @@ namespace RuLocRuntime
             string r;
             if (exact.TryGetValue(core, out r)) return r;
 
+            // trailing colon added by the UI: "Reach an altitude of at least 140 km:" (contract objectives)
+            if (depth < 3 && core.Length > 3 && core[core.Length - 1] == ':')
+            {
+                string body = core.Substring(0, core.Length - 1).TrimEnd();
+                if (body.Length > 1 && HasLatin(body))
+                {
+                    string bodyRu = Core(body, depth + 1);
+                    if (bodyRu != null) return bodyRu + ":";
+                }
+            }
+
             // list item: "* Text", "- Text" (mod changelogs)
             if (depth < 3 && core.Length > 4 && (core[0] == '*' || core[0] == '-' || core[0] == '\u2022') && core[1] == ' ')
             {
