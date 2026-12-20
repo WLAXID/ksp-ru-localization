@@ -42,7 +42,9 @@ namespace RuLocRuntime
         private void Update()
         {
             float now = Time.unscaledTime;
-            if (now >= nextSweep)
+            // обход надписей идёт порциями (не дольше ~1 мс за кадр), новый обход — не чаще раза в 3 с
+            if (Sweeper.Busy) Sweeper.Step();
+            else if (now >= nextSweep)
             {
                 nextSweep = now + 3f;
                 Sweeper.Run();
@@ -736,6 +738,15 @@ namespace RuLocRuntime
             ready = true;
         }
 
+        // Раньше весь обход шёл в одном кадре: в полёте, где цифры телеметрии меняются постоянно,
+        // это давало рывок в десятки миллисекунд каждые 3 секунды. Теперь объекты собираются один раз,
+        // а проверяются порциями по времени.
+        private static readonly List<Component> queue = new List<Component>(4096);
+        private static int qi;
+        private static readonly System.Diagnostics.Stopwatch budget = new System.Diagnostics.Stopwatch();
+        private const double BudgetMs = 1.0;
+        public static bool Busy { get { return qi < queue.Count; } }
+
         public static void Run()
         {
             if (!ready || broken || !Translator.Enabled) return;
@@ -743,38 +754,123 @@ namespace RuLocRuntime
             try
             {
                 if (seen.Count > 30000) seen.Clear();
-                One(tmpType, tmpText);
-                One(uiType, uiText);
+                queue.Clear(); qi = 0;
+                Collect(tmpType, tmpText);
+                Collect(uiType, uiText);
+                Step();
             }
             catch (Exception e)
             {
-                broken = true;
+                broken = true; queue.Clear(); qi = 0;
                 Debug.Log("[RuLoc] label scan disabled until restart: " + e.Message);
             }
         }
 
-        private static void One(Type type, PropertyInfo prop)
+        private static void Collect(Type type, PropertyInfo prop)
         {
             if (type == null || prop == null) return;
             UnityEngine.Object[] all = UnityEngine.Object.FindObjectsOfType(type);
-            for (int i = 0; i < all.Length; i++)
+            for (int i = 0; i < all.Length; i++) { var c = all[i] as Component; if (c != null) queue.Add(c); }
+        }
+
+        public static void Step()
+        {
+            if (broken) { queue.Clear(); qi = 0; return; }
+            budget.Reset(); budget.Start();
+            try
             {
-                var c = all[i] as Component;
-                if (c == null) continue;
-                string s = prop.GetValue(c, null) as string;
-                if (string.IsNullOrEmpty(s)) continue;
-                int id = c.GetInstanceID();
-                string last;
-                if (seen.TryGetValue(id, out last) && ReferenceEquals(last, s)) continue;
-                seen[id] = s;
-                string r = Translator.Tr(s);
-                if (ReferenceEquals(r, s)) continue;
-                // leave what the player types alone
-                if (tmpInput != null && c.GetComponentInParent(tmpInput) != null) continue;
-                if (uiInput != null && c.GetComponentInParent(uiInput) != null) continue;
-                prop.SetValue(c, r, null);
-                seen[id] = prop.GetValue(c, null) as string;
+                while (qi < queue.Count)
+                {
+                    var c = queue[qi++];
+                    if (c == null) continue;   // уничтожен, пока ждал очереди
+                    bool isTmp = tmpType != null && tmpType.IsInstanceOfType(c);
+                    One(c, isTmp ? tmpText : uiText, isTmp);
+                    if ((qi & 15) == 0 && budget.Elapsed.TotalMilliseconds > BudgetMs) break;
+                }
+                if (qi >= queue.Count) { queue.Clear(); qi = 0; }
             }
+            catch (Exception e)
+            {
+                broken = true; queue.Clear(); qi = 0;
+                Debug.Log("[RuLoc] label scan disabled until restart: " + e.Message);
+            }
+        }
+
+        private static void One(Component c, PropertyInfo prop, bool isTmp)
+        {
+            if (prop == null) return;
+            string s = prop.GetValue(c, null) as string;
+            if (string.IsNullOrEmpty(s)) return;
+            int id = c.GetInstanceID();
+            string last;
+            if (seen.TryGetValue(id, out last) && ReferenceEquals(last, s)) return;
+            seen[id] = s;
+            string r = Translator.Tr(s);
+            if (ReferenceEquals(r, s))
+            {
+                if (isTmp) Fit(c, s);
+                return;
+            }
+            // leave what the player types alone
+            if (tmpInput != null && c.GetComponentInParent(tmpInput) != null) return;
+            if (uiInput != null && c.GetComponentInParent(uiInput) != null) return;
+            prop.SetValue(c, r, null);
+            seen[id] = prop.GetValue(c, null) as string;
+            if (isTmp) Fit(c, seen[id]);
+        }
+
+        // Russian is longer than English: a label sized for "Add" or "SoundingPayload" clips
+        // ("ОБАВИ") or wraps out of its row. If Russian text in a TextMeshPro label does not fit
+        // its rectangle, let TMP shrink the font, down to 60 % of the original size.
+        private static PropertyInfo pAuto, pSize, pMin, pMax, pWrap, pPrefW, pPrefH;
+        private static bool fitBroken;
+
+        private static void Fit(Component c, string s)
+        {
+            if (fitBroken || string.IsNullOrEmpty(s) || !HasCyrillic(s)) return;
+            try
+            {
+                if (pAuto == null)
+                {
+                    const BindingFlags inst = BindingFlags.Public | BindingFlags.Instance;
+                    pAuto = tmpType.GetProperty("enableAutoSizing", inst);
+                    pSize = tmpType.GetProperty("fontSize", inst);
+                    pMin = tmpType.GetProperty("fontSizeMin", inst);
+                    pMax = tmpType.GetProperty("fontSizeMax", inst);
+                    pWrap = tmpType.GetProperty("enableWordWrapping", inst);
+                    pPrefW = tmpType.GetProperty("preferredWidth", inst);
+                    pPrefH = tmpType.GetProperty("preferredHeight", inst);
+                    if (pAuto == null || pSize == null || pMin == null || pMax == null || pWrap == null || pPrefW == null || pPrefH == null)
+                    { fitBroken = true; Debug.Log("[RuLoc] label fitting unavailable: TMP properties not found"); return; }
+                }
+                if ((bool)pAuto.GetValue(c, null)) return;
+                if (tmpInput != null && c.GetComponentInParent(tmpInput) != null) return;
+                var rt = c.transform as RectTransform;
+                if (rt == null) return;
+                Rect rect = rt.rect;
+                if (rect.width < 4f || rect.height < 4f) return;
+                bool wrap = (bool)pWrap.GetValue(c, null);
+                bool over = wrap ? (float)pPrefH.GetValue(c, null) > rect.height + 1f
+                                 : (float)pPrefW.GetValue(c, null) > rect.width + 1f;
+                if (!over) return;
+                float size = (float)pSize.GetValue(c, null);
+                if (size <= 0f) return;
+                pMax.SetValue(c, size, null);
+                pMin.SetValue(c, size * 0.6f, null);
+                pAuto.SetValue(c, true, null);
+            }
+            catch (Exception e)
+            {
+                fitBroken = true;
+                Debug.Log("[RuLoc] label fitting disabled: " + e.Message);
+            }
+        }
+
+        private static bool HasCyrillic(string s)
+        {
+            for (int i = 0; i < s.Length; i++)
+                if (s[i] >= '\u0400' && s[i] <= '\u04FF') return true;
+            return false;
         }
     }
 

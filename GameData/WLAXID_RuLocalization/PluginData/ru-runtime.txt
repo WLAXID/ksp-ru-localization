@@ -23351,3 +23351,13 @@ Credit Applied: {0}	Применён кредит: {0}
 {0}inHg at {1}km , cost {2}HP ({3})	{0} дюйм рт. ст. на высоте {1} км, затраты {2} л. с. ({3})
 Human-Rated: No	Пилотируемый: нет
 ΔV expended >= {0} m/s ({1}/{2} m/s):	Израсходовано ΔV >= {0} м/с ({1}/{2} м/с):
+{*} has lost consciousness due to hypoxia!	{*} теряет сознание от гипоксии!
+{*}: Crewmember {*} has died from exposure to near-vacuum.	{*}: член экипажа {*} погиб — почти полный вакуум.
+{*} has died from exposure to near-vacuum.	{*} погибает — почти полный вакуум.
+Cockpit is unpressurized and will lead to crew death above {0}km	Кабина негерметична: выше {0} км экипаж погибнет
+Cockpit is unpressurized and will lead to crew death above {0} km	Кабина негерметична: выше {0} км экипаж погибнет
+SoundingPayload	Полезная нагрузка
+ComSatPayload	Нагрузка связи
+NavSatPayload	Нагрузка навигации
+WeatherSatPayload	Нагрузка метео
+XenonGas	Ксенон
