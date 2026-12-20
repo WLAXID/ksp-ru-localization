@@ -23025,3 +23025,329 @@ Maintain between {0}/minSpeed m/s and {1}/maxSpeed m/s in level flight with a cr
 Current reward is at {0} % of its nominal value. Elapsed/Expected Days: {1} / {2}	Текущая награда: {0} % от номинальной. Прошло/ожидается дней: {1} / {2}
 This is a series of {0} contracts, of which {1} have been completed.	Это серия из {0} контрактов, из них выполнено: {1}.
 This contract will no longer be offered once you complete 'X-Planes (Mach 2 Supersonic)'!	Этот контракт больше не будет предлагаться после выполнения контракта «X-самолёты (2 Маха)»!
+of type exclude_SoundingRocket	из серии «Геофизическая ракета на высоту»
+of type exclude_SoundingDownrange	из серии «Геофизическая ракета на дальность»
+of type exclude_EarlySatellite	из серии «Первые спутники»
+of type exclude_Supersonic	из серии «Сверхзвуковые X-самолёты»
+of type exclude_RepeatableComSat	из серии «Повторяемый спутник связи»
+Integration Time: {0}d at {1} %	Время сборки: {0} д при {1} %
+Integration Time: {0}h at {1} %	Время сборки: {0} ч при {1} %
+Integration Time: {0}m at {1} %	Время сборки: {0} мин при {1} %
+Integration Time: {0}s at {1} %	Время сборки: {0} с при {1} %
+Integration Time: {0}d {1}h at {2} %	Время сборки: {0} д {1} ч при {2} %
+Integration Time: {0}d, {1}h at {2} %	Время сборки: {0} д {1} ч при {2} %
+Integration Time: {0}d {1}m at {2} %	Время сборки: {0} д {1} мин при {2} %
+Integration Time: {0}d, {1}m at {2} %	Время сборки: {0} д {1} мин при {2} %
+Integration Time: {0}d {1}s at {2} %	Время сборки: {0} д {1} с при {2} %
+Integration Time: {0}d, {1}s at {2} %	Время сборки: {0} д {1} с при {2} %
+Integration Time: {0}h {1}m at {2} %	Время сборки: {0} ч {1} мин при {2} %
+Integration Time: {0}h, {1}m at {2} %	Время сборки: {0} ч {1} мин при {2} %
+Integration Time: {0}h {1}s at {2} %	Время сборки: {0} ч {1} с при {2} %
+Integration Time: {0}h, {1}s at {2} %	Время сборки: {0} ч {1} с при {2} %
+Integration Time: {0}m {1}s at {2} %	Время сборки: {0} мин {1} с при {2} %
+Integration Time: {0}m, {1}s at {2} %	Время сборки: {0} мин {1} с при {2} %
+Integration Time: {0}d {1}h {2}m at {3} %	Время сборки: {0} д {1} ч {2} мин при {3} %
+Integration Time: {0}d, {1}h, {2}m at {3} %	Время сборки: {0} д {1} ч {2} мин при {3} %
+Integration Time: {0}d {1}h {2}s at {3} %	Время сборки: {0} д {1} ч {2} с при {3} %
+Integration Time: {0}d, {1}h, {2}s at {3} %	Время сборки: {0} д {1} ч {2} с при {3} %
+Integration Time: {0}d {1}m {2}s at {3} %	Время сборки: {0} д {1} мин {2} с при {3} %
+Integration Time: {0}d, {1}m, {2}s at {3} %	Время сборки: {0} д {1} мин {2} с при {3} %
+Integration Time: {0}h {1}m {2}s at {3} %	Время сборки: {0} ч {1} мин {2} с при {3} %
+Integration Time: {0}h, {1}m, {2}s at {3} %	Время сборки: {0} ч {1} мин {2} с при {3} %
+Integration Time: {0}d {1}h {2}m {3}s at {4} %	Время сборки: {0} д {1} ч {2} мин {3} с при {4} %
+Integration Time: {0}d, {1}h, {2}m, {3}s at {4} %	Время сборки: {0} д {1} ч {2} мин {3} с при {4} %
+Integration Time: (infinity) at {0} %	Время сборки: (бесконечно) при {0} %
+Integration Time: (infinity) at NaN	Время сборки: (бесконечно)
+Rollout Time: {0}d at {1} %	Время вывоза: {0} д при {1} %
+Rollout Time: {0}h at {1} %	Время вывоза: {0} ч при {1} %
+Rollout Time: {0}m at {1} %	Время вывоза: {0} мин при {1} %
+Rollout Time: {0}s at {1} %	Время вывоза: {0} с при {1} %
+Rollout Time: {0}d {1}h at {2} %	Время вывоза: {0} д {1} ч при {2} %
+Rollout Time: {0}d, {1}h at {2} %	Время вывоза: {0} д {1} ч при {2} %
+Rollout Time: {0}d {1}m at {2} %	Время вывоза: {0} д {1} мин при {2} %
+Rollout Time: {0}d, {1}m at {2} %	Время вывоза: {0} д {1} мин при {2} %
+Rollout Time: {0}d {1}s at {2} %	Время вывоза: {0} д {1} с при {2} %
+Rollout Time: {0}d, {1}s at {2} %	Время вывоза: {0} д {1} с при {2} %
+Rollout Time: {0}h {1}m at {2} %	Время вывоза: {0} ч {1} мин при {2} %
+Rollout Time: {0}h, {1}m at {2} %	Время вывоза: {0} ч {1} мин при {2} %
+Rollout Time: {0}h {1}s at {2} %	Время вывоза: {0} ч {1} с при {2} %
+Rollout Time: {0}h, {1}s at {2} %	Время вывоза: {0} ч {1} с при {2} %
+Rollout Time: {0}m {1}s at {2} %	Время вывоза: {0} мин {1} с при {2} %
+Rollout Time: {0}m, {1}s at {2} %	Время вывоза: {0} мин {1} с при {2} %
+Rollout Time: {0}d {1}h {2}m at {3} %	Время вывоза: {0} д {1} ч {2} мин при {3} %
+Rollout Time: {0}d, {1}h, {2}m at {3} %	Время вывоза: {0} д {1} ч {2} мин при {3} %
+Rollout Time: {0}d {1}h {2}s at {3} %	Время вывоза: {0} д {1} ч {2} с при {3} %
+Rollout Time: {0}d, {1}h, {2}s at {3} %	Время вывоза: {0} д {1} ч {2} с при {3} %
+Rollout Time: {0}d {1}m {2}s at {3} %	Время вывоза: {0} д {1} мин {2} с при {3} %
+Rollout Time: {0}h {1}m {2}s at {3} %	Время вывоза: {0} ч {1} мин {2} с при {3} %
+Rollout Time: {0}h, {1}m, {2}s at {3} %	Время вывоза: {0} ч {1} мин {2} с при {3} %
+Rollout Time: {0}d {1}h {2}m {3}s at {4} %	Время вывоза: {0} д {1} ч {2} мин {3} с при {4} %
+Rollout Time: (infinity) at {0} %	Время вывоза: (бесконечно) при {0} %
+Rollout Time: (infinity) at NaN	Время вывоза: (бесконечно)
+Check EC amounts	Проверьте запас электричества
+Current vessel appears to have excessive amounts of EC.	Похоже, на аппарате слишком много электричества (EC).
+Low-tech batteries are heavy and expensive, resulting in a large Δv penalty and long integration times.	Ранние аккумуляторы тяжёлые и дорогие: это сильно снижает Δv и удлиняет сборку.
+Never remind me again	Больше не напоминать
+No Active Contract	Нет активного контракта
+You have no active contracts (excluding auto-accepted contracts).	У вас нет активных контрактов (не считая принятых автоматически).
+Are you sure you want to launch?	Точно запускать?
+Launch Anyway	Всё равно запустить
+Launch and Don't Show This Again	Запустить и больше не показывать
+No Active Training	Нет активной подготовки
+Crewed Program	Пилотируемая программа
+(infinity)	(бесконечно)
+: Complete Karman Line, Film Return, Bio Return, and Advanced Bio Return contracts.	: Выполните контракты «Линия Кармана», «Возврат плёнки из нижнего космоса», «Биологический эксперимент в нижнем космосе» и «Суборбитальный биологический эксперимент (усовершенствованный)».
+<<Hangar	<<Ангар
+Hangar>>	Ангар>>
+> Enceladus	> Энцелад
+ASL Isp:	УИ на уровне моря:
+Vac Isp:	УИ в вакууме:
+AVAILABLE	ДОСТУПНО
+CURRENT	ТЕКУЩИЙ
+DEFAULT	ПО УМОЛЧАНИЮ
+Additionally requires Advanced Capsules Era Materials Science tech node to be researched (unless the vessel is in Prelaunch state).	Дополнительно требуется изучить технологию «Материаловедение эпохи совершенных капсул» (если аппарат не в состоянии предстартовой подготовки).
+Alarm Title - Can be sorta long	Название будильника — может быть довольно длинным
+All engineers at Launch Complex {0} have been unassigned. They will be reassigned if available when renovation completes.	Все инженеры стартового комплекса {0} сняты с назначения. После завершения реконструкции они будут переназначены, если будут свободны.
+Tech Required: Starting Parts	Нужна технология: Начальные детали
+Tech Required: Early Materials Science	Нужна технология: Раннее материаловедение
+Tech Required: Satellite Era Materials Science	Нужна технология: Материаловедение эпохи спутников
+Tech Required: Post-War Materials Science	Нужна технология: Послевоенное материаловедение
+Tech Required: Early Rocketry	Нужна технология: Ранние ракеты
+Tech Required: Basic Rocketry	Нужна технология: Базовые ракеты
+Tech Required: Post-War Rocketry Testing	Нужна технология: Послевоенные испытания ракет
+Tech Required: Basic Solid Rocket Engines	Нужна технология: Базовые твердотопливные двигатели
+Tech Required: Early Solid Rocket Engines	Нужна технология: Ранние твердотопливные двигатели
+Tech Required: {0} Orbital Rocketry	Нужна технология: Орбитальные ракеты {0}
+Tech Required: {0}-{1} Orbital Rocketry	Нужна технология: Орбитальные ракеты {0}-{1}
+Total cost: {0}	Общая стоимость: {0}
+At LaunchPad {0}	На стартовой площадке {0}
+LaunchPad {0}	Стартовая площадка {0}
+Rolling Out to LaunchPad {0}	Вывоз на стартовую площадку {0}
+Rolling Back from LaunchPad {0}	Откат со стартовой площадки {0}
+Auto-switching	Автопереключение
+Autocut speed (m/s):	Скор. автоотсечки (м/с):
+AvGas	Авиабензин
+Avionics mass: {0}kg	Масса авионики: {0} кг
+BSFC: {0}E-{1} kg/W-s	BSFC: {0}E-{1} кг/(Вт·с)
+Band: UHF       Power: {0}dBm	Диапазон: UHF       Мощность: {0} дБм
+Beamwidth ({0}dB full-width): {1}	Ширина луча (полная, {0} дБ): {1}
+Calculations mode:	Режим расчёта:
+Calculations mode	Режим расчёта
+Choose the right shape and desired diameter(s) in the Part Action Window (main part PAW), and then fill in the fields below to determine the correct length (volume) of your procedural avionics part.	Выберите нужную форму и диаметр(ы) в окне действий детали (основное окно детали), затем заполните поля ниже, чтобы определить правильную длину (объём) детали процедурной авионики.
+Combo	Комбинированный
+CooledAerozine{0}	Охлаждённый аэрозин{0}
+CooledLqdMethane	Охлаждённый жидкий метан
+Core Moderator	Замедлитель активной зоны
+Current vertical velocity: {0}/s	Текущая вертикальная скорость: {0}/с
+Currently using dry mass	Сейчас используется сухая масса
+Currently using wet mass	Сейчас используется полная масса
+Switch to wet mass	Переключить на полную массу
+Switch to dry mass	Переключить на сухую массу
+DRAG	СОПРОТИВЛЕНИЕ
+DROGUE	ТОРМОЗНОЙ
+MAIN	ОСНОВНОЙ
+SAFE	БЕЗОПАСНО
+STRUCTURAL	КОНСТРУКЦИЯ
+PROPELLANT	ТОПЛИВО
+Daily: √{0}	В сутки: √{0}
+Daytime, dome closed (Sun {0} deg, reopens below {1} deg).  Enceladus is below the horizon ({2} deg); warp/wait for it to rise.	День, купол закрыт (Солнце {0} град, откроется ниже {1} град).  Энцелад под горизонтом ({2} град); ускорьте время или дождитесь его восхода.
+Enceladus is below the horizon ({0} deg); warp/wait for it to rise.	Энцелад под горизонтом ({0} град); ускорьте время или дождитесь его восхода.
+Deep-Space	Дальний космос
+Near-Earth	Околоземная
+Science-Core	Научное ядро
+Minimal Control	Минимальное управление
+Deployment awaiting negative vertical velocity	Раскрытие ждёт начала снижения (отрицательной вертикальной скорости)
+Deployment speed (s):	Время раскрытия (с):
+Pre deployment speed (s):	Время предраскрытия (с):
+Design, build, and launch a rocket that will travel {0} km or more over ground while performing attitude control exercises.	Спроектируйте, постройте и запустите ракету, которая пролетит над землёй {0} км или больше, выполняя упражнения по управлению ориентацией.
+Design, build, and launch a rocket with {0} units of Sounding Rocket Payload to a downrange distance of {1} km. Place the sounding payload into a high-pressure conventional structure tank using the Tank UI in the PAW.	Спроектируйте, постройте и запустите ракету с {0} ед. полезной нагрузки геофизической ракеты на дальность (по трассе) {1} км. Поместите геофизическую полезную нагрузку в бак высокого давления обычной конструкции через интерфейс баков в окне действий детали.
+Design, build, and launch a rocket with {0} units of Sounding Rocket Payload to a downrange distance of {1} km.	Спроектируйте, постройте и запустите ракету с {0} ед. полезной нагрузки геофизической ракеты на дальность (по трассе) {1} км.
+Design, build, and launch a sounding rocket with {0} units of payload to {1} km. Place the sounding payload into a high-pressure conventional structure tank using the Tank UI in the PAW.	Спроектируйте, постройте и запустите геофизическую ракету с {0} ед. полезной нагрузки на высоту {1} км. Поместите геофизическую полезную нагрузку в бак высокого давления обычной конструкции через интерфейс баков в окне действий детали.
+Design, build, and launch a sounding rocket with {0} units of payload to {1} km.	Спроектируйте, постройте и запустите геофизическую ракету с {0} ед. полезной нагрузки на высоту {1} км.
+Place the sounding payload into a high-pressure conventional structure tank using the Tank UI in the PAW.	Поместите геофизическую полезную нагрузку в бак высокого давления обычной конструкции через интерфейс баков в окне действий детали.
+Diborane	Диборан
+Pentaborane	Пентаборан
+Disable Crossfeed	Выкл. перекр. подачу
+Douglas Aircraft Company (Contractor {0})	«Дуглас Эркрафт» (Подрядчик {0})
+McDonnell Aircraft Corporation (Contractor {0})	«Макдоннелл Эркрафт» (Подрядчик {0})
+Ilyushin Design Bureau (Main Contractor)	Конструкторское бюро Ильюшина (Генподрядчик)
+Sergei Korolev (Chief Designer)	Сергей Королёв (Главный конструктор)
+Wernher von Braun (Administration)	Вернер фон Браун (Администрация)
+Wernher von Braun can be removed without paying a penalty fee at this time.	Вернера фон Брауна можно уволить без штрафа начиная с этого времени.
+Drogue	Тормозной
+Drogue chute	Тормозной парашют
+Single chute	Одиночный парашют
+Triple chute	Тройной парашют
+Edited: NaN	Изменено: NaN
+Egg	Яйцо
+Encoder: [Analog FSK Rate {0} Eb/N{1} {2}]	Кодер: [аналоговая FSK, скорость {0} Eb/N{1} {2}]
+Engine stats (vs T{0}-E{1}):	Хар-ки двигателя (по сравнению с T{0}-E{1}):
+Ethane	Этан
+Ethylene	Этилен
+Exploration	Исследование
+FLOX{0} (has insulation)	FLOX{0} (с изоляцией)
+FLOX{0} (lacks insulation)	FLOX{0} (без изоляции)
+Subcooled LqdMethane (lacks insulation)	Переохлаждённый жидкий метан (без изоляции)
+Subcooled LqdOxygen (lacks insulation)	Переохлаждённый жидкий кислород (без изоляции)
+Fire {0}	Уволить {0}
+Hire {0}: √{1}	Нанять {0}: √{1}
+Hire/Fire Engineers:	Нанять/уволить инженеров:
+Hire/Fire Researchers:	Нанять/уволить исследователей:
+Hire/fire/reassign staff	Нанять/уволить/переназначить персонал
+Hold LeftShift for x{0}, LeftCtrl for x{1}, and LeftAlt for Max Possible	Удерживайте LeftShift для x{0}, LeftCtrl для x{1} и LeftAlt для максимума
+Flight Control Experiments to Crew Science	«Эксперименты по управлению полётом» → наука экипажа
+High altitude flight to Crew Science	«Высотный полёт» → наука экипажа
+Hypersonic flight to Crew Science	«Гиперзвуковой полёт» → наука экипажа
+Star Occultation Navigation to Crew Science	«Навигация по покрытиям звёзд» → наука экипажа
+Fluorine	Фтор
+From Conformal Decals mod	Из мода Conformal Decals
+From Procedural Fairings mod	Из мода Procedural Fairings
+From ROEngines mod	Из мода ROEngines
+From ReStock Plus mod	Из мода ReStock Plus
+From SXT mod	Из мода SXT
+From Stock (RO Config) mod	Из мода Stock (конфиг RO)
+Heatsink	Теплопоглотитель
+Hydyne	Гидин
+Insufficient HTP at LC: {0} required, {1} available. Modify LC.	Недостаточно перекиси водорода на СК: нужно {0}, доступно {1}. Измените СК.
+Insufficient IRFNA-III at LC: {0} required, {1} available. Modify LC.	Недостаточно азотной кислоты (IRFNA-III) на СК: нужно {0}, доступно {1}. Измените СК.
+Insufficient Kerosene at LC: {0} required, {1} available. Modify LC.	Недостаточно керосина на СК: нужно {0}, доступно {1}. Измените СК.
+Insufficient LqdOxygen at LC: {0} required, {1} available. Modify LC.	Недостаточно жидкого кислорода на СК: нужно {0}, доступно {1}. Измените СК.
+Insufficient NTO at LC: {0} required, {1} available. Modify LC.	Недостаточно АТ (азотного тетраоксида) на СК: нужно {0}, доступно {1}. Измените СК.
+Insufficient UDMH at LC: {0} required, {1} available. Modify LC.	Недостаточно НДМГ на СК: нужно {0}, доступно {1}. Измените СК.
+IntakeAir	Забортный воздух
+Interesting flights and training will delay retirement up to an additional {0} years.	Интересные полёты и подготовка отсрочат отставку ещё на срок до {0} лет.
+Kevlar	Кевлар
+Launching small mammals will prepare us for the monumental task of putting an astronaut into space. Carry a small biological capsule and {0} units of monitoring instrumentation above the Karman line, then recover the experiment. Place the sounding payload into a high-pressure conventional structure tank using the Tank UI in the PAW.	Запуски мелких млекопитающих подготовят нас к грандиозной задаче — отправке астронавта в космос. Поднимите выше линии Кармана малую биологическую капсулу и {0} ед. контрольной аппаратуры, затем верните эксперимент. Поместите геофизическую полезную нагрузку в бак высокого давления обычной конструкции через интерфейс баков в окне действий детали.
+Launching small mammals will prepare us for the monumental task of putting an astronaut into space. Carry a small biological capsule and {0} units of monitoring instrumentation above the Karman line, then recover the experiment.	Запуски мелких млекопитающих подготовят нас к грандиозной задаче — отправке астронавта в космос. Поднимите выше линии Кармана малую биологическую капсулу и {0} ед. контрольной аппаратуры, затем верните эксперимент.
+LeadBallast	Свинцовый балласт
+Line {0}	Линия {0}
+Liquid Oxygen reserves are low	Запасы жидкого кислорода на исходе
+LiquidFuel	Жидкое топливо
+SolidFuel	Твёрдое топливо
+Lithium Peroxide	Пероксид лития
+LqdHelium	Жидкий гелий
+LqdNitrogen	Жидкий азот
+Max MP {0}inHg	Макс. надд. {0} дюйм рт. ст.
+Min Link Channel Noise Power = N{0} ({1} dBm/Hz) * Bandwidth ({2} KHz ({3} dB)) = {4} dBm	Мин. мощность шума канала = N{0} ({1} дБм/Гц) * полоса ({2} кГц ({3} дБ)) = {4} дБм
+Min Link Eb/N{0} = RxPower ({1} dBm) - Channel Noise Power ({2} dBm) - Margin ({3} dB) = {4}	Мин. Eb/N{0} линии = RxPower ({1} дБм) - мощность шума канала ({2} дБм) - запас ({3} дБ) = {4}
+N{0}: {1}dBm/Hz	N{0}: {1} дБм/Гц
+Modify the launch complex to support the current vessel, keeping existing support where possible.	Изменить стартовый комплекс так, чтобы он поддерживал текущий аппарат, по возможности сохранив поддержку остальных.
+Must achieve a downrange distance of at least {0} km:	Дальность должна быть не менее {0} км:
+Must achieve a downrange distance of at least {0} km	Дальность должна быть не менее {0} км
+NOTE: The distance that you see provided by KSP in the F{0} screen is not accurate, so please do not base your attempts off of it.	ВНИМАНИЕ: расстояние, которое KSP показывает на экране F{0}, неточно, поэтому не ориентируйтесь на него.
+Net Salary: √NaN	Чистая зарплата: √NaN
+No current projects at Hangar	Нет текущих проектов в ангаре
+No current projects at Launch Complex {0}	Нет текущих проектов на стартовом комплексе {0}
+Drag coefficient: {0}	Коэффициент сопротивления: {0}
+area: {0}m²	площадь: {0} м²
+Once about a third of the expected days have elapsed, the reward of this contract will start to recover and slowly increase over time, but will be reset to {0} after each completion.	Когда пройдёт примерно треть ожидаемого срока, награда за этот контракт начнёт восстанавливаться и постепенно расти, но после каждого выполнения будет сбрасываться до {0}.
+Parachutes used (parachutes):	Использовано парашютов (шт.):
+Part Name Here	Название детали
+Part Value: {0}	Стоимость детали: {0}
+Unit Value: {0}	Стоимость единицы: {0}
+Path Loss: {0} Mm ({1}dB)	Потери трассы: {0} Мм ({1} дБ)
+Perfecting this is part of launch vehicle development to tune your ascent profile and develop high-altitude staging and control methods. Your vessel's attitude can be seen in Mechjeb's Surface Info window. The current distance that your rocket has traveled can be seen in the contract parameters in the Contracts App display for this contract. It will update in real time.	Это часть отработки ракеты-носителя: настройте профиль выведения и освойте разделение ступеней и управление на больших высотах. Ориентацию аппарата можно посмотреть в окне Surface Info в MechJeb. Пройденное ракетой расстояние видно в параметрах этого контракта в приложении «Контракты». Оно обновляется в реальном времени.
+Perfecting this is part of launch vehicle development to tune your ascent profile and develop high-altitude staging methods. The current distance that your rocket has traveled can be seen in the contract parameters in the Contracts App display for this contract. It will update in real time.	Отработка таких полётов — часть создания ракеты-носителя: она помогает настроить профиль выведения и освоить разделение ступеней на большой высоте. Пройденное ракетой расстояние видно в параметрах этого контракта в приложении «Контракты». Оно обновляется в реальном времени.
+Potassium Superoxide	Надпероксид калия
+Power consumption: {0}W	Потребляемая мощность: {0} Вт
+Procedural avionics represents the hardware responsible for setting the spacecraft position, velocity and attitude, as well as controlling experiments, staging and action groups. If you select Near-Earth or Deep Space, it can directly control the craft, allowing it to change attitude and execute maneuvers.	Процедурная авионика — это оборудование, отвечающее за определение положения, скорости и ориентации аппарата, а также за управление экспериментами, разделением ступеней и группами действий. Если выбрать околоземную авионику или авионику дальнего космоса, она сможет напрямую управлять аппаратом: менять ориентацию и выполнять манёвры.
+Propeller: {0}m diameter	Винт: диаметр {0} м
+Qty: NNNNN	Кол-во: NNNNN
+RP-{0} (Stock Model)	RP-{0} (стандартная модель)
+Reach {0} km downrange.:	Достичь дальности {0} км.:
+Reduction Exponent	Показатель уменьшения
+Refueling Pump	Заправочный насос
+Research Payload	Научная полезная нагрузка
+Sounding Payload	Геофизическая полезная нагрузка
+Research rate: {0}x	Темп исследований: {0}x
+Resource Name	Название ресурса
+Scale (m)	Масштаб (м)
+Signal (Tx/Rx) : {0}%/{1}%  -  {2} bps	Сигнал (Пд/Пр) : {0}%/{1}%  -  {2} бит/с
+Start Speed	Начальная скорость
+Steps: {0}	Шагов: {0}
+Stock (RO Config)	Стандартные (конфиг RO)
+T-{0} h {1} min {2} s	T-{0} ч {1} мин {2} с
+T-{0} min {1} s	T-{0} мин {1} с
+Tech Level  {0}	Уровень технологий  {0}
+Tech Level {0} — at maximum available level	Уровень технологий {0} — максимально доступный
+Temperature appears to decrease starting at {0}Km	Температура, похоже, падает с высоты {0} км
+as altitude increases, but begins increasing	по мере подъёма, но снова начинает расти
+again at {0}Km. Lowest temperature observed was	с высоты {0} км. Самая низкая наблюдаемая температура:
+The pressure is about {0} kPa, about {1}% of what it	Давление около {0} кПа, примерно {1}% от давления
+is on the surface.	на поверхности.
+The Early Film Camera is used to take photographs of Earth from space. This is a very early camera and lacks resolution in the images. Historically, these were flown on V-{0} Rockets, or other larger sounding rockets.	Ранняя плёночная камера служит для фотографирования Земли из космоса. Это очень ранняя камера, и разрешение её снимков невелико. Исторически такие камеры летали на ракетах V-{0} и других крупных геофизических ракетах.
+The duration of the Early Rocket Development program has expired.	Срок программы «Первые ракеты» истёк.
+This is a capsule containing biological samples (fruit flies, fungus, perhaps even a mouse or two). Only recovering the sample safely will give information about life's response to the given situation.	Капсула с биологическими образцами (дрозофилы, грибки, а может, и пара мышей). Информацию о реакции жизни на заданные условия даст только благополучный возврат образцов.
+This tech level can be used in simulations but will prevent the vessel from being built until Basic Avionics and Probes has been researched.	Этот уровень технологий можно использовать в симуляциях, но собрать аппарат будет нельзя, пока не изучена технология «Базовые авионика и зонды».
+This tech level can be used in simulations but will prevent the vessel from being built until Early Avionics and Probes has been researched.	Этот уровень технологий можно использовать в симуляциях, но собрать аппарат будет нельзя, пока не изучена технология «Ранние авионика и зонды».
+This tech level can be used in simulations but will prevent the vessel from being built until Modern Avionics and Probes has been researched.	Этот уровень технологий можно использовать в симуляциях, но собрать аппарат будет нельзя, пока не изучена технология «Современная авионика и зонды».
+This vessel contains parts that are still in development. Green parts have been researched and can be unlocked.	В этом аппарате есть детали, которые ещё разрабатываются. Зелёные детали уже изучены, их можно разблокировать.
+Toggle Dynamic Deflection	Перекл. динамическое отклонение
+Tungsten Powder	Вольфрамовый порошок
+TungstenPowder	Вольфрамовый порошок
+Turpentine	Скипидар
+Unlock {0} part for	Разблокировать деталей: {0} за
+Unlock {0} parts for	Разблокировать деталей: {0} за
+Unlocking Controls	Управление разблокировано
+Avionics: Unlocking Controls	Авионика: управление разблокировано
+[{0}:{1}:{2}]: Avionics: Unlocking Controls	[{0}:{1}:{2}]: Авионика: управление разблокировано
+[{0}:{1}:{2}]: Insufficient Avionics, Locking Controls (supports {3}t, vessel {4}t)	[{0}:{1}:{2}]: Недостаточно авионики, управление заблокировано (допустимо {3} т, аппарат {4} т)
+Insufficient Avionics, Locking Controls (supports {0}t, vessel {1}t)	Недостаточно авионики, управление заблокировано (допустимо {0} т, аппарат {1} т)
+V-{0}s launched by the U.S. from the White Sands Proving Grounds returned the first images of Earth from space. We need you to test emerging high-altitude photography technology. Design, build, and launch a rocket with a payload of bulky testing and stabilization equipment that will recover film imagery from just above the edge of space. Additionally, at least the first {1} seconds of the flight must be done under active guidance (using Near-Earth avionics).	Ракеты V-{0}, запущенные США с полигона Уайт-Сэндс, передали первые снимки Земли из космоса. Нам нужно испытать новую технологию высотной фотосъёмки. Спроектируйте, постройте и запустите ракету с полезной нагрузкой из громоздкого испытательного и стабилизирующего оборудования, которая вернёт плёнку со снимками, сделанными чуть выше границы космоса. Кроме того, как минимум первые {1} с полёта должны проходить под активным управлением (с околоземной авионикой).
+Vessel Rate (with Leaders): {0} => {1} => {2} BP/sec	Темп сборки аппарата (с руководителями): {0} => {1} => {2} ОС/с
+Vessel Rate: {0} => {1} BP/sec	Темп сборки аппарата: {0} => {1} ОС/с
+Warning! This vessel did not pass the editor checks!	Внимание! Этот аппарат не прошёл проверки редактора!
+Warning! This vessel needs to be built in a launch complex. You must build a launch complex (or wait for a launch complex to finish building or renovating) before you can integrate this vessel.	Внимание! Этот аппарат нужно собирать на стартовом комплексе. Нужно построить стартовый комплекс (или дождаться окончания его строительства или реконструкции), прежде чем собирать этот аппарат.
+Waste Atmosphere:	Отработанная атмосфера:
+Waste Atmosphere	Отработанная атмосфера
+Your rocket must be suborbital (over {0} km) for the contract to be completed. Additionally, at least the first {1} seconds of the flight must be done under active guidance (using Near-Earth avionics).	Для выполнения контракта траектория ракеты должна быть суборбитальной (выше {0} км). Кроме того, как минимум первые {1} с полёта должны проходить под активным управлением (с околоземной авионикой).
+Your rocket must be suborbital (over {0} km) for the contract to be completed.	Для выполнения контракта траектория ракеты должна быть суборбитальной (выше {0} км).
+Additionally, at least the first {0} seconds of the flight must be done under active guidance (using Near-Earth avionics).	Кроме того, как минимум первые {0} с полёта должны проходить под активным управлением (с околоземной авионикой).
+[K] Scale Children	[K] Масштаб дочерних
+[M/LeftControl] Disable Match Node Size	[M/LeftControl] Откл. подгон. размера узла
+[M] Match Node Size	[M] Подгон. размера узла
+[Space] Reset Scale	[Space] Сбросить масштаб
+cannot integrate at this LC:	нельзя собрать на этом СК:
+- Too heavy for LC ({0}t)	- Слишком тяжёлый для СК ({0} т)
+Too heavy for LC ({0}t)	Слишком тяжёлый для СК ({0} т)
+- Too light for LC ({0}t)	- Слишком лёгкий для СК ({0} т)
+Too light for LC ({0}t)	Слишком лёгкий для СК ({0} т)
+- Size limits exceeded	- Превышены лимиты размера
+- ... and {0} more errors	- ... и ещё ошибок: {0}
+... and {0} more errors	... и ещё ошибок: {0}
+- HTP: {0} / {1}	- Перекись водорода: {0} / {1}
+- LqdOxygen: {0} / {1}	- Жидкий кислород: {0} / {1}
+- Kerosene: {0} / {1}	- Керосин: {0} / {1}
+- IRFNA-III: {0} / {1}	- Азотная кислота (IRFNA-III): {0} / {1}
+- Ethanol{0}: {1} / {2}	- Этанол{0}: {1} / {2}
+- NTO: {0} / {1}	- АТ: {0} / {1}
+- UDMH: {0} / {1}	- НДМГ: {0} / {1}
+wrong LC type, switch to a rocket LC	неверный тип СК, переключитесь на ракетный СК
+Credit Applied: {0}	Применён кредит: {0}
+{0} / {1} L remaining	Осталось {0} / {1} л
+{0} / {1} RPM, gearing {2}	{0} / {1} об/мин, редуктор {2}
+{0} => {1} sci/day	{0} => {1} науки/сут
+{0} => {1} sci/yr	{0} => {1} науки/год
+{0} Air Pump	{0} Возд. насос
+{0} Resource Pump	{0} Ресурсный насос
+{0} Funds	{0} средств
+{0} Watts	{0} Вт
+{0} and integrate vessel (spending	{0} и собрать аппарат (тратится
+{0} and save edits (spending	{0} и сохранить правки (тратится
+{0} unlock credit)	кредита на разблокировку: {0})
+{0} bps	{0} бит/с
+{0} dBm	{0} дБм
+{0}dBm	{0} дБм
+{0} days	{0} дн.
+{0} earned	получено {0}
+{0} in RnD	{0} в НИОКР
+{0} minutes	{0} мин
+{0} resources	{0} ресурсов
+{0} seconds	{0} с
+{0} subject value	{0} значение объекта
+{0}Klbf	{0} клбс
+{0}days, {1}hours, {2}minutes, {3}seconds.	{0} дн., {1} ч, {2} мин, {3} с.
+{0}inHg at {1}km ({2})	{0} дюйм рт. ст. на высоте {1} км ({2})
+{0}inHg at {1}km , cost {2}HP ({3})	{0} дюйм рт. ст. на высоте {1} км, затраты {2} л. с. ({3})
+Human-Rated: No	Пилотируемый: нет
+ΔV expended >= {0} m/s ({1}/{2} m/s):	Израсходовано ΔV >= {0} м/с ({1}/{2} м/с):
