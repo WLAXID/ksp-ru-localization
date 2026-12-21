@@ -3844,7 +3844,7 @@ failed to load process	не удалось загрузить процесс
 importing Kerbalism Support profile for mod:	импорт профиля поддержки Kerbalism для мода:
 using profile:	исп. профиль:
 Others	Прочее
-Light	
+Light	Свет
 Boiloff	Испарение
 Cryotank	Криобак
 Command	Управление
@@ -23387,9 +23387,6 @@ Base cost: {0}	Базовая стоимость: {0}
 Base cost: {0},{1}	Базовая стоимость: {0},{1}
 Credit Applied: {0},{1}	Зачтено кредита: {0},{1}
 Needs tech: {*}	Нужна технология: {*}
-Light ({0}-{1}t)	Light ({0}–{1} т)
-Medium ({0}-{1}t)	Medium ({0}–{1} т)
-Heavy ({0}-{1}t)	Heavy ({0}–{1} т)
 Switch to <color=orange>{*}</color>	Выбрать: <color=orange>{*}</color>
 AK20	АК-20 (азотная кислота + 20 % АТ)
 AK27	АК-27 (азотная кислота + 27 % АТ)

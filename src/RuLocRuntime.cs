@@ -13,7 +13,7 @@ using HarmonyLib;
 using UnityEngine;
 
 [assembly: AssemblyTitle("RuLocRuntime")]
-[assembly: AssemblyVersion("1.1.7.0")]
+[assembly: AssemblyVersion("1.1.8.0")]
 
 namespace RuLocRuntime
 {
@@ -280,6 +280,7 @@ namespace RuLocRuntime
             int n = s.Length;
             if (n < 2 || n > MaxLen) return s;
             if (!HasLatin(s)) return s;
+            if (Patcher.InLcControls > 0 && Patcher.IsLcName(s)) return s;
             string r;
             if (cache.TryGetValue(s, out r)) return r;
             try
@@ -925,8 +926,80 @@ namespace RuLocRuntime
                 if (setter != null) PatchStrings(harmony, setter);
             }
             PatchRealFuelsSearch(harmony);
+            PatchLcNames(harmony);
             Debug.Log("[RuLoc] patched methods: " + patched + ", failed: " + failed +
                       (tmp == null ? ", TMP_Text not found" : "") + (uiText == null ? ", UI.Text not found" : ""));
+        }
+
+        // Launch complex names are the player's own ("Light", "Heavy"): while RP-1 draws the LC switchers,
+        // labels that are an LC name ("Light", "<<Light", "Light>>", "Light (17-23t)") stay as they are.
+        public static int InLcControls;
+        private static readonly HashSet<string> lcNames = new HashSet<string>(StringComparer.Ordinal);
+        private static PropertyInfo scmInstance;
+        private static FieldInfo scmActiveSC, scLaunchComplexes, lcName;
+
+        private static void PatchLcNames(Harmony harmony)
+        {
+            Type gui = AccessTools.TypeByName("RP0.KCT_GUI");
+            Type scm = AccessTools.TypeByName("RP0.SpaceCenterManagement");
+            Type sc = AccessTools.TypeByName("RP0.LCSpaceCenter");
+            Type lc = AccessTools.TypeByName("RP0.LaunchComplex");
+            if (gui == null || scm == null || sc == null || lc == null) return;
+            scmInstance = AccessTools.Property(scm, "Instance");
+            scmActiveSC = AccessTools.Field(scm, "ActiveSC");
+            scLaunchComplexes = AccessTools.Field(sc, "LaunchComplexes");
+            lcName = AccessTools.Field(lc, "Name");
+            if (scmInstance == null || scmActiveSC == null || scLaunchComplexes == null || lcName == null) return;
+            const BindingFlags ps = BindingFlags.Public | BindingFlags.Static;
+            var enter = new HarmonyMethod(typeof(Patcher).GetMethod("LcEnter", ps));
+            var exit = new HarmonyMethod(typeof(Patcher).GetMethod("LcExit", ps));
+            foreach (string name in new[] { "RenderEngineersSection", "RenderEditorLaunchComplexControls" })
+            {
+                try
+                {
+                    MethodInfo m = AccessTools.Method(gui, name);
+                    if (m == null) continue;
+                    harmony.Patch(m, enter, null, null, exit);
+                    patched++;
+                }
+                catch (Exception e)
+                {
+                    failed++;
+                    Debug.Log("[RuLoc] failed to patch KCT_GUI." + name + ": " + e.Message);
+                }
+            }
+        }
+
+        public static void LcEnter()
+        {
+            InLcControls++;
+            try
+            {
+                lcNames.Clear();
+                object inst = scmInstance.GetValue(null, null);
+                object activeSC = inst != null ? scmActiveSC.GetValue(inst) : null;
+                var list = activeSC != null ? scLaunchComplexes.GetValue(activeSC) as System.Collections.IEnumerable : null;
+                if (list == null) return;
+                foreach (object o in list)
+                {
+                    string n = o != null ? lcName.GetValue(o) as string : null;
+                    if (!string.IsNullOrEmpty(n)) lcNames.Add(n.Trim());
+                }
+            }
+            catch (Exception) { }
+        }
+
+        public static void LcExit() { if (InLcControls > 0) InLcControls--; }
+
+        public static bool IsLcName(string s)
+        {
+            if (lcNames.Count == 0) return false;
+            string t = s.Trim();
+            if (t.StartsWith("<<", StringComparison.Ordinal)) t = t.Substring(2).TrimStart();
+            if (t.EndsWith(">>", StringComparison.Ordinal)) t = t.Substring(0, t.Length - 2).TrimEnd();
+            foreach (string n in lcNames)
+                if (t == n || (t.StartsWith(n + " (", StringComparison.Ordinal) && t.EndsWith(")", StringComparison.Ordinal))) return true;
+            return false;
         }
 
         // Real Fuels tank window filters resources by the internal name only (t.name.Contains(q)),
