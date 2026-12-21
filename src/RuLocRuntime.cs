@@ -13,7 +13,7 @@ using HarmonyLib;
 using UnityEngine;
 
 [assembly: AssemblyTitle("RuLocRuntime")]
-[assembly: AssemblyVersion("1.1.6.0")]
+[assembly: AssemblyVersion("1.1.7.0")]
 
 namespace RuLocRuntime
 {
@@ -924,8 +924,78 @@ namespace RuLocRuntime
                 MethodInfo setter = AccessTools.PropertySetter(uiText, "text");
                 if (setter != null) PatchStrings(harmony, setter);
             }
+            PatchRealFuelsSearch(harmony);
             Debug.Log("[RuLoc] patched methods: " + patched + ", failed: " + failed +
                       (tmp == null ? ", TMP_Text not found" : "") + (uiText == null ? ", UI.Text not found" : ""));
+        }
+
+        // Real Fuels tank window filters resources by the internal name only (t.name.Contains(q)),
+        // so a Russian query found nothing. The filter lambda also gets to match the translated name.
+        private static FieldInfo rfQuery;
+        private static MemberInfo rfName, rfMax, rfCanHave;
+
+        private static void PatchRealFuelsSearch(Harmony harmony)
+        {
+            Type win = AccessTools.TypeByName("RealFuels.Tanks.RealFuelsWindow");
+            if (win == null) return;
+            const BindingFlags all = BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Instance | BindingFlags.DeclaredOnly;
+            foreach (Type nt in win.GetNestedTypes(BindingFlags.NonPublic | BindingFlags.Public))
+            {
+                FieldInfo q = nt.GetField("q", all);
+                if (q == null || q.FieldType != typeof(string)) continue;
+                foreach (MethodInfo m in nt.GetMethods(all))
+                {
+                    ParameterInfo[] ps = m.GetParameters();
+                    if (!m.Name.StartsWith("<DrawAvailableList>", StringComparison.Ordinal) || m.ReturnType != typeof(bool) || ps.Length != 1) continue;
+                    Type tank = ps[0].ParameterType;
+                    rfName = Member(tank, "name");
+                    rfMax = Member(tank, "maxAmount");
+                    rfCanHave = Member(tank, "canHave");
+                    if (rfName == null || rfMax == null || rfCanHave == null) return;
+                    rfQuery = q;
+                    try
+                    {
+                        harmony.Patch(m, null, new HarmonyMethod(typeof(Patcher).GetMethod("RfSearch", BindingFlags.Public | BindingFlags.Static)));
+                        patched++;
+                    }
+                    catch (Exception e)
+                    {
+                        failed++;
+                        Debug.Log("[RuLoc] failed to patch Real Fuels search: " + e.Message);
+                    }
+                    return;
+                }
+            }
+        }
+
+        private static MemberInfo Member(Type t, string name)
+        {
+            return (MemberInfo)AccessTools.Field(t, name) ?? AccessTools.Property(t, name);
+        }
+
+        private static object Get(MemberInfo m, object o)
+        {
+            FieldInfo f = m as FieldInfo;
+            return f != null ? f.GetValue(o) : ((PropertyInfo)m).GetValue(o, null);
+        }
+
+        private static string Norm(string s) { return s.ToLowerInvariant().Replace('ё', 'е'); }
+
+        public static void RfSearch(object __instance, object __0, ref bool __result)
+        {
+            if (__result || __0 == null) return;
+            try
+            {
+                string q = rfQuery.GetValue(__instance) as string;
+                if (string.IsNullOrEmpty(q)) return;
+                if (Convert.ToDouble(Get(rfMax, __0)) > 0d || !(bool)Get(rfCanHave, __0)) return;
+                string name = Get(rfName, __0) as string;
+                if (string.IsNullOrEmpty(name)) return;
+                string ru = Translator.Tr(name);
+                if (ru == null || ReferenceEquals(ru, name)) return;
+                __result = Norm(ru).Contains(Norm(q));
+            }
+            catch (Exception) { }
         }
 
         private static void PatchFirstString(Harmony harmony, MethodBase m)
