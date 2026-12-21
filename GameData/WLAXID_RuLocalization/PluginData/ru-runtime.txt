@@ -7097,11 +7097,11 @@ LC-{0} (DISABLED)	LC-{0} (ОТКЛЮЧЕНО)
 LC-{0}A (DISABLED	LC-{0}A (ОТКЛЮЧЕНО
 LC-{0}B (DISABLED)	LC-{0}B (ОТКЛЮЧЕНО)
 Kerosene	Керосин
-CooledRP-{0}	Охлаждённый RP-{0}
-CooledRG-{0}	Охлаждённый RG-{0}
-CooledNTO	Охлаждённый АТ
-CooledLOX	Охлаждённый ЖК
-CooledLCH{0}	Охлаждённый LCH{0}
+CooledRP-{0}	Переохл. RP-{0}
+CooledRG-{0}	Переохл. РГ-{0}
+CooledNTO	Переохл. АТ
+CooledLOX	Переохл. ЖК
+CooledLCH{0}	Переохл. LCH{0}
 Toggle Bay	Перекл. отсек
 Toggle Aperture	Перекл. люк
 Toggle Ladder	Перекл. трап
@@ -8283,15 +8283,15 @@ Body Center	Центр тела
 Body Fixed Point	Фиксированная точка тела
 Azimuth/Elevation	Азимут/возвышение
 Orbit Relative	Относительно орбиты
-Aniline-Furfuryl {0}%	Анилин-фурфурил {0}%
-Subcooled Aerozine{0}	Переохлаждённый аэрозин{0}
-Subcooled Kerosene	Переохлаждённый керосин
-Subcooled RP-{0}	Переохлаждённый RP-{0}
-Subcooled RG-{0}	Переохлаждённый РГ-{0}
-Subcooled Syntin	Переохлаждённый синтин
-Subcooled NTO	Переохлаждённый АТ
-Subcooled LqdOxygen	Переохлаждённый жидкий кислород
-Subcooled LqdMethane	Переохлаждённый жидкий метан
+Aniline-Furfuryl {0}%	Анилин-фурф. {0}%
+Subcooled Aerozine{0}	Переохл. аэрозин{0}
+Subcooled Kerosene	Переохл. керосин
+Subcooled RP-{0}	Переохл. RP-{0}
+Subcooled RG-{0}	Переохл. РГ-{0}
+Subcooled Syntin	Переохл. синтин
+Subcooled NTO	Переохл. АТ
+Subcooled LqdOxygen	Переохл. кислород
+Subcooled LqdMethane	Переохл. метан
 RO-DEPRECATED	RO-УСТАРЕЛО
 WIP-RO	RO-разраб.
 non-RO	не RO
@@ -22504,19 +22504,19 @@ mountinterstage: Disabled	mountinterstage: отключено
 noseinterstage: Disabled	noseinterstage: отключено
 > {*}	> {*}
 LqdOxygen	Жидкий кислород
-CooledLqdOxygen	Переохлаждённый жидкий кислород
+CooledLqdOxygen	Переохл. кислород
 LqdHydrogen	Жидкий водород
 LqdMethane	Жидкий метан
 LqdAmmonia	Жидкий аммиак
 LqdFluorine	Жидкий фтор
-CooledKerosene	Переохлаждённый керосин
-CooledSyntin	Переохлаждённый синтин
+CooledKerosene	Переохл. керосин
+CooledSyntin	Переохл. синтин
 Syntin	Синтин
 UDMH	НДМГ
 MMH	ММГ
 Aerozine50	Аэрозин-50
-NTO	АТ (азотный тетраоксид)
-MON3	MON-3 (смесь оксидов азота)
+NTO	АТ (N2O4)
+MON3	MON-3 (АТ+3% NO)
 HTP	Перекись водорода
 Ethanol75	Этанол 75 %
 Ethanol90	Этанол 90 %
@@ -22526,10 +22526,10 @@ Tonka250	Тонка-250
 Tonka500	Тонка-500
 Furfuryl	Фурфуриловый спирт
 Aniline	Анилин
-IRFNA-III	Азотная кислота (IRFNA-III)
-IRFNA-IV	Азотная кислота (IRFNA-IV)
-IWFNA	Белая азотная кислота (IWFNA)
-PSPC	Полисульфид-перхлоратное ТРТ
+IRFNA-III	Кислота IRFNA-III
+IRFNA-IV	Кислота IRFNA-IV
+IWFNA	Кислота IWFNA
+PSPC	ТРТ полисульфидное
 NGNC	Баллиститное ТРТ
 PBAN	ТРТ на ПБАН
 HTPB	ТРТ на ПБКГ
@@ -22538,12 +22538,12 @@ LqdOxygen:	Жидкий кислород:
 LqdHydrogen:	Жидкий водород:
 UDMH:	НДМГ:
 Aerozine50:	Аэрозин-50:
-NTO:	АТ (азотный тетраоксид):
+NTO:	АТ (N2O4):
 HTP:	Перекись водорода:
-IRFNA-III:	Азотная кислота (IRFNA-III):
-IRFNA-IV:	Азотная кислота (IRFNA-IV):
-IWFNA:	Белая азотная кислота (IWFNA):
-PSPC:	Полисульфид-перхлоратное ТРТ:
+IRFNA-III:	Кислота IRFNA-III:
+IRFNA-IV:	Кислота IRFNA-IV:
+IWFNA:	Кислота IWFNA:
+PSPC:	ТРТ полисульфидное:
 NGNC:	Баллиститное ТРТ:
 Above {0}km:	Выше {0} км:
 Aniline-Furfuryl {0}%:	Анилин-фурфурил {0}%:
@@ -23135,8 +23135,8 @@ Calculations mode:	Режим расчёта:
 Calculations mode	Режим расчёта
 Choose the right shape and desired diameter(s) in the Part Action Window (main part PAW), and then fill in the fields below to determine the correct length (volume) of your procedural avionics part.	Выберите нужную форму и диаметр(ы) в окне действий детали (основное окно детали), затем заполните поля ниже, чтобы определить правильную длину (объём) детали процедурной авионики.
 Combo	Комбинированный
-CooledAerozine{0}	Охлаждённый аэрозин{0}
-CooledLqdMethane	Охлаждённый жидкий метан
+CooledAerozine{0}	Переохл. аэрозин{0}
+CooledLqdMethane	Переохл. метан
 Core Moderator	Замедлитель активной зоны
 Current vertical velocity: {0}/s	Текущая вертикальная скорость: {0}/с
 Currently using dry mass	Сейчас используется сухая масса
@@ -23283,8 +23283,8 @@ This tech level can be used in simulations but will prevent the vessel from bein
 This tech level can be used in simulations but will prevent the vessel from being built until Modern Avionics and Probes has been researched.	Этот уровень технологий можно использовать в симуляциях, но собрать аппарат будет нельзя, пока не изучена технология «Современная авионика и зонды».
 This vessel contains parts that are still in development. Green parts have been researched and can be unlocked.	В этом аппарате есть детали, которые ещё разрабатываются. Зелёные детали уже изучены, их можно разблокировать.
 Toggle Dynamic Deflection	Перекл. динамическое отклонение
-Tungsten Powder	Вольфрамовый порошок
-TungstenPowder	Вольфрамовый порошок
+Tungsten Powder	Порошок вольфрама
+TungstenPowder	Порошок вольфрама
 Turpentine	Скипидар
 Unlock {0} part for	Разблокировать деталей: {0} за
 Unlock {0} parts for	Разблокировать деталей: {0} за
@@ -23318,7 +23318,7 @@ Too light for LC ({0}t)	Слишком лёгкий для СК ({0} т)
 - HTP: {0} / {1}	- Перекись водорода: {0} / {1}
 - LqdOxygen: {0} / {1}	- Жидкий кислород: {0} / {1}
 - Kerosene: {0} / {1}	- Керосин: {0} / {1}
-- IRFNA-III: {0} / {1}	- Азотная кислота (IRFNA-III): {0} / {1}
+- IRFNA-III: {0} / {1}	- Кислота IRFNA-III: {0} / {1}
 - Ethanol{0}: {1} / {2}	- Этанол{0}: {1} / {2}
 - NTO: {0} / {1}	- АТ: {0} / {1}
 - UDMH: {0} / {1}	- НДМГ: {0} / {1}
@@ -23361,3 +23361,4 @@ ComSatPayload	Нагрузка связи
 NavSatPayload	Нагрузка навигации
 WeatherSatPayload	Нагрузка метео
 XenonGas	Ксенон
+Hydrogen	Водород
