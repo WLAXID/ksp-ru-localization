@@ -13,7 +13,7 @@ using HarmonyLib;
 using UnityEngine;
 
 [assembly: AssemblyTitle("RuLocRuntime")]
-[assembly: AssemblyVersion("1.1.5.0")]
+[assembly: AssemblyVersion("1.1.6.0")]
 
 namespace RuLocRuntime
 {
@@ -903,6 +903,12 @@ namespace RuLocRuntime
 
             foreach (ConstructorInfo c in typeof(GUIContent).GetConstructors())
                 PatchStrings(harmony, c);
+            // RP-1 and others build `new GUIContent()` and assign text/tooltip afterwards
+            foreach (string prop in new[] { "text", "tooltip" })
+            {
+                MethodInfo setter = AccessTools.PropertySetter(typeof(GUIContent), prop);
+                if (setter != null) PatchStrings(harmony, setter);
+            }
 
             Type tmp = AccessTools.TypeByName("TMPro.TMP_Text");
             if (tmp != null)
