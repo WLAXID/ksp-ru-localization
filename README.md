@@ -10,6 +10,8 @@
 |---|---|
 | `GameData/WLAXID_RuLocalization/ru-tags.cfg` | строки локализации модов без русского перевода |
 | `ru-parts.cfg`, `ru-parts2.cfg` | названия, описания и производители деталей (патчи ModuleManager, проход `:FINAL`) |
+| `ru-rp1.cfg`, `ru-milestones.cfg` | интерфейс RP-1 и тексты газетных заметок о достижениях |
+| `ru-mods-ui.cfg`, `ru-mods-parts.cfg` | интерфейс и детали модов, у которых нет русского |
 | `ru-xhints.cfg` | строка «Для чего: …» в начале описания детали и русские слова для поиска в ангаре |
 | `ru-stockfix.cfg` | исправление ошибки родного перевода игры в карточке детали |
 | `Plugins/RuLocRuntime.dll`, `PluginData/ru-runtime.txt` | перевод надписей «на лету» по словарю `английский<TAB>русский` |
@@ -19,7 +21,7 @@
 
 ## Какие моды переведены
 
-Версия 1.7: около 22 тыс. записей словаря, 2450 строк локализации, 1105 деталей. Объём разный: у одних модов переведено всё, что видно в игре, у других только то, что встретилось при игре на сборке RSS / RO / RP-1.
+Версия 1.8: около 23,4 тыс. записей словаря, 3480 строк локализации, 1105 деталей. Объём разный: у одних модов переведено всё, что видно в игре, у других только то, что встретилось при игре на сборке RSS / RO / RP-1.
 
 **Карьера и реализм:** RP-1 (окна, контракты, программы, руководители, наука, журнал изменений), Realism Overhaul, Real Solar System, RSS DateTime, ROEngines, ROCapsules, ROTanks, ROHeatshields, ROLib, ROUtils, RO Loading Images, Real Fuels, Real Antennas, RealChute, TestFlight, Kerbalism (и KerbalismConfig), Principia, Ferram Aerospace Research, Kopernicus, Contract Configurator, Custom Barn Kit, Custom Pre-Launch Checks, KSC Switcher, Kerbal Konstructs, Solver Engines, Advanced Jet Engine (AJE), Community Resource Pack.
 
@@ -37,13 +39,14 @@
 
 Нужны [ModuleManager](https://github.com/sarbian/ModuleManager) и [Harmony](https://github.com/KSPModdingLibs/HarmonyKSP).
 
-1. Соберите плагин (нужен только Windows, компилятор берётся из .NET Framework 4):
-   ```powershell
-   powershell -ExecutionPolicy Bypass -File src\build.ps1 -KspDir "D:\Games\Kerbal Space Program" -Install
-   ```
-   Без `-Install` DLL просто соберётся в `GameData\WLAXID_RuLocalization\Plugins`.
-2. Или скопируйте папку `GameData/WLAXID_RuLocalization` в `GameData` игры вручную (DLL при этом надо собрать или взять из релиза).
-3. В игре выберите русский язык.
+1. Скачайте архив из [последнего релиза](https://github.com/WLAXID/ksp-ru-localization/releases/latest) и распакуйте его в папку игры: папка `WLAXID_RuLocalization` должна оказаться в `GameData`.
+2. В игре выберите русский язык.
+
+Можно собрать плагин и самому (нужен только Windows, компилятор берётся из .NET Framework 4):
+```powershell
+powershell -ExecutionPolicy Bypass -File src\build.ps1 -KspDir "D:\Games\Kerbal Space Program" -Install
+```
+Без `-Install` DLL просто соберётся в `GameData\WLAXID_RuLocalization\Plugins`.
 
 Чтобы вернуть английский, удалите папку `WLAXID_RuLocalization`. Если стояла старая версия в папке `zzz_RuLocalization`, удалите её.
 
